@@ -1,0 +1,38 @@
+[project]
+name = "analise-exploratoria"
+version = "0.1.0"
+description = "Esta análise investiga se estudantes sem acesso à internet em casa têm desempenho significativamente inferior no ENEM, mesmo quando consideramos o nível de renda familiar."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.3",
+    "nbformat>=5.10.4",
+    "numpy>=2.3.1",
+    "openai>=1.97.1",
+    "pandas>=2.3.1",
+    "plotly>=6.2.0",
+    "python-dotenv>=1.1.1",
+    "scikit-learn>=1.7.1",
+    "scipy>=1.16.0",
+    "seaborn>=0.13.2",
+    "streamlit>=1.46.1",
+    "xgboost>=3.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1.0",
+    "ipykernel>=6.29.5",
+    "isort>=6.0.1",
+    "taskipy>=1.14.1",
+]
+doc = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.6.15",
+    "mkdocstrings>=0.29.1",
+    "mkdocstrings-python>=1.16.12",
+]
+
+[tool.taskipy.tasks]
+lint = "isort . && black ."
+run = "task lint && cls && streamlit run main.py"
